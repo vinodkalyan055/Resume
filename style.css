@@ -1,0 +1,190 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --dark:#0f172a;--darker:#020617;--sidebar:#111827;
+  --accent:#f97316;--accent-glow:#f9731640;--accent-light:#fed7aa;
+  --text:#cbd5e1;--text-dim:#64748b;--text-bright:#f1f5f9;
+  --card:#1e293b;--card-hover:#334155;--border:#1e293b;
+  --green:#34d399;--blue:#60a5fa;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--darker);color:var(--text);overflow-x:hidden}
+
+/* === LAYOUT === */
+.resume-wrapper{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+
+/* === SIDEBAR === */
+.sidebar{
+  background:var(--sidebar);position:sticky;top:0;height:100vh;
+  overflow-y:auto;border-right:1px solid var(--border);
+  scrollbar-width:thin;scrollbar-color:var(--card) transparent;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--card);border-radius:4px}
+.sidebar-inner{padding:2.5rem 1.5rem 2rem}
+.accent-bar{height:3px;background:linear-gradient(90deg,var(--accent),#f59e0b);margin-bottom:2rem;border-radius:2px}
+
+/* Photo */
+.photo-wrap{
+  width:130px;height:130px;margin:0 auto 1.2rem;
+  border-radius:50%;padding:3px;
+  background:conic-gradient(var(--accent),#f59e0b,var(--accent));
+}
+.photo-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--sidebar)}
+
+/* Name */
+.sidebar-name{text-align:center;font-size:1.3rem;font-weight:700;color:var(--text-bright);margin-bottom:.3rem}
+.sidebar-role{text-align:center;font-size:.75rem;color:var(--accent);letter-spacing:.5px;margin-bottom:1.5rem;font-weight:500}
+
+/* Section Titles */
+.sb-title{
+  font-size:.65rem;font-weight:700;letter-spacing:2px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:.6rem;padding-bottom:.4rem;
+  border-bottom:1px solid #1f2937;
+}
+
+/* Contact */
+.contact-list{list-style:none;margin-bottom:1.5rem}
+.contact-list li{
+  font-size:.78rem;color:var(--text);padding:.35rem 0;
+  display:flex;align-items:center;gap:.5rem;
+  transition:color .2s,transform .2s;cursor:default;
+}
+.contact-list li:hover{color:var(--accent);transform:translateX(4px)}
+.contact-list li .icon{font-size:.9rem;width:1.2rem;text-align:center;flex-shrink:0}
+
+/* Skills */
+.skill-group{margin-bottom:1rem}
+.skill-group-name{font-size:.72rem;font-weight:600;color:var(--text-bright);margin-bottom:.4rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:4px}
+.skill-tag{
+  font-size:.62rem;padding:3px 7px;border-radius:3px;
+  background:#1f2937;color:var(--text);font-family:'JetBrains Mono',monospace;
+  transition:all .25s;cursor:default;
+}
+.skill-tag:hover{background:var(--accent);color:var(--darker);transform:scale(1.08)}
+
+/* Education */
+.edu-title{font-size:.78rem;font-weight:600;color:var(--text-bright)}
+.edu-school{font-size:.7rem;color:var(--accent-light);margin:.2rem 0}
+.edu-meta{font-size:.65rem;color:var(--text-dim)}
+
+/* Languages */
+.lang-item{font-size:.72rem;color:var(--text);padding:.2rem 0}
+
+/* === MAIN === */
+.main{padding:3rem 3.5rem 4rem}
+
+/* Hero */
+.hero{margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s ease forwards}
+.hero-name{font-size:3rem;font-weight:800;color:var(--text-bright);line-height:1.1;margin-bottom:.5rem}
+.hero-name span{color:var(--accent)}
+.hero-bar{width:80px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:1rem}
+.hero-title{font-size:1.1rem;font-weight:500;color:var(--accent);margin-bottom:.4rem}
+.hero-subtitle{font-size:.9rem;color:var(--text-dim);margin-bottom:1.2rem}
+.hero-summary{font-size:.92rem;color:var(--text);line-height:1.7;max-width:650px}
+
+/* Tab Navigation */
+.tabs{
+  display:flex;gap:.5rem;margin-bottom:2rem;
+  border-bottom:1px solid var(--border);padding-bottom:0;
+  opacity:0;animation:fadeUp .8s ease .2s forwards;
+}
+.tab-btn{
+  padding:.7rem 1.2rem;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;
+  background:transparent;border:none;color:var(--text-dim);cursor:pointer;
+  position:relative;transition:color .3s;border-bottom:2px solid transparent;
+}
+.tab-btn:hover{color:var(--text-bright)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Tab Panels */
+.tab-panel{display:none;opacity:0;animation:fadeUp .5s ease forwards}
+.tab-panel.active{display:block}
+
+/* Experience Cards */
+.exp-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem 1.8rem;margin-bottom:1.2rem;
+  transition:all .35s;position:relative;overflow:hidden;
+}
+.exp-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);transform:scaleY(0);transition:transform .35s;
+  transform-origin:bottom;border-radius:0 2px 2px 0;
+}
+.exp-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 30px #0002}
+.exp-card:hover::before{transform:scaleY(1)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;flex-wrap:wrap;gap:.3rem}
+.exp-title{font-size:1rem;font-weight:600;color:var(--text-bright)}
+.exp-period{font-size:.75rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.exp-company{font-size:.88rem;font-weight:500;color:var(--accent);margin-bottom:.1rem}
+.exp-location{font-size:.72rem;color:var(--text-dim);margin-bottom:.8rem}
+.exp-bullets{list-style:none}
+.exp-bullets li{
+  font-size:.85rem;color:var(--text);line-height:1.6;padding:.25rem 0 .25rem 1rem;
+  position:relative;
+}
+.exp-bullets li::before{content:'–';position:absolute;left:0;color:var(--accent)}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8rem}
+.exp-tag{
+  font-size:.68rem;padding:4px 10px;border-radius:20px;
+  background:#f973161a;color:var(--accent);font-weight:500;
+  transition:all .25s;
+}
+.exp-tag:hover{background:var(--accent);color:var(--darker)}
+
+/* Project Cards */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.proj-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem 1.6rem;transition:all .35s;cursor:default;position:relative;overflow:hidden;
+}
+.proj-card::after{
+  content:'';position:absolute;inset:0;opacity:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--accent-glow) 0%,transparent 60%);
+  transition:opacity .3s;pointer-events:none;
+}
+.proj-card:hover{border-color:#f9731660;transform:translateY(-3px);box-shadow:0 12px 40px #0003}
+.proj-card:hover::after{opacity:1}
+.proj-name{font-size:.95rem;font-weight:600;color:var(--text-bright);margin-bottom:.4rem}
+.proj-desc{font-size:.82rem;color:var(--text);line-height:1.6;margin-bottom:.7rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.proj-tag{font-size:.62rem;padding:3px 8px;border-radius:3px;background:#1f2937;color:var(--text-dim);font-family:'JetBrains Mono',monospace}
+
+/* Stats */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:2rem;padding:1.5rem;background:var(--card);border-radius:12px;
+  border:1px solid var(--border);
+}
+.stat{text-align:center}
+.stat-num{
+  font-size:1.8rem;font-weight:800;color:var(--accent);
+  font-family:'JetBrains Mono',monospace;
+}
+.stat-label{font-size:.72rem;color:var(--text-dim);margin-top:.2rem}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.anim-item{opacity:0;transform:translateY(15px);transition:all .5s ease}
+.anim-item.visible{opacity:1;transform:translateY(0)}
+
+/* Status */
+.status-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.72rem;padding:4px 12px;border-radius:20px;
+  background:#34d39920;color:var(--green);font-weight:500;
+  margin-top:.5rem;
+}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Responsive */
+@media(max-width:768px){
+  .resume-wrapper{grid-template-columns:1fr}
+  .sidebar{position:relative;height:auto}
+  .main{padding:2rem 1.5rem}
+  .hero-name{font-size:2rem}
+  .projects-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+}
